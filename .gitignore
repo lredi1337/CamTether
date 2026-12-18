@@ -1,0 +1,27 @@
+# .NET
+pc/**/bin/
+pc/**/obj/
+pc/publish/
+*.user
+.vs/
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/.kotlin/
+*.iml
+
+# прочее
+*.apk
+dist/
+.shots/
+
+# готовые файлы
+dist/
+
+# нативные библиотеки (собираются native/build.ps1)
+native/bin/
+native/obj/

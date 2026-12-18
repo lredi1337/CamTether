@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>CamTether</AssemblyName>
+    <RootNamespace>CamTether.Server</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- DPI задаём манифестом: это WPF, SetHighDpiMode из WinForms здесь не работает -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>CamTether</Product>
+    <Description>CamTether — камера телефона как веб-камера для ПК</Description>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+
+  <!-- Нативные DLL (native\build.ps1) вшиты в exe и распаковываются в %LOCALAPPDATA%\CamTether при запуске -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\native\bin\x64\CamTetherCodec.dll" LogicalName="native.x64.CamTetherCodec.dll" />
+    <EmbeddedResource Include="..\..\native\bin\x64\CamTetherCam.dll" LogicalName="native.x64.CamTetherCam.dll" />
+    <EmbeddedResource Include="..\..\native\bin\x86\CamTetherCam.dll" LogicalName="native.x86.CamTetherCam.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CamTether.SelfTest" />
+  </ItemGroup>
+
+</Project>
